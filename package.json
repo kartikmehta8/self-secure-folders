@@ -1,0 +1,23 @@
+{
+  "name": "self-electron",
+  "version": "0.1.0",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\" \"npm:dev:electron\"",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "dev:electron": "electron .",
+    "build:client": "cd client && npm run build",
+    "build:server": "cd server && npm run build || echo \"no server build script\"",
+    "lint": "cd client && npm run lint",
+    "format": "prettier \"**/*.{js,jsx,ts,tsx,css,md,json}\" --write"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^32.2.0",
+    "prettier": "^3.4.2"
+  }
+}
+
